@@ -1,0 +1,23 @@
+# Project-local .NET SDK, CLI home and NuGet cache (reinstall with dotnet-install.ps1 / dotnet restore)
+.dotnet-sdk/
+.dotnet-home/
+.nuget-packages/
+
+# Build output, including all bin\Release\stagedNN folders
+bin/
+obj/
+
+# Visual Studio / VS Code local state
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Large AI model files and redistributable runtime DLLs.
+# Sources, revisions and SHA-256 hashes are in NativeApp/AIModels/AI-MODELS.md.
+*.onnx
+NativeApp/DirectML.dll
+
+# OS clutter
+Thumbs.db
+desktop.ini

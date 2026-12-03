@@ -1,0 +1,390 @@
+<Window x:Class="LocalPhotoEditor.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Local Photo Editor" Height="900" Width="1500" MinHeight="650" MinWidth="1050"
+        Background="#151719" Foreground="#E9EEF2" WindowStartupLocation="CenterScreen" Loaded="Window_Loaded">
+    <Window.Resources>
+        <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#252A2E"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#E9EEF2"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#202428"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#E9EEF2"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#38685D"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#FFFFFF"/>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#252A2E"/><Setter Property="Foreground" Value="#E9EEF2"/>
+            <Setter Property="BorderBrush" Value="#394147"/><Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Margin" Value="0,0,6,6"/><Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonChrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" TextElement.Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonChrome" Property="Background" Value="#30383D"/>
+                                <Setter TargetName="ButtonChrome" Property="BorderBrush" Value="#58646B"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonChrome" Property="Background" Value="#29423B"/>
+                                <Setter TargetName="ButtonChrome" Property="BorderBrush" Value="#5A8A7B"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonChrome" Property="Background" Value="#202428"/>
+                                <Setter TargetName="ButtonChrome" Property="BorderBrush" Value="#30373B"/>
+                                <Setter Property="Foreground" Value="#9AA5AA"/>
+                                <Setter Property="Opacity" Value="1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Slider">
+            <Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="4,0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Background" Value="#30373B"/><Setter Property="Foreground" Value="#83C5B4"/>
+            <Setter Property="BorderBrush" Value="#465157"/>
+            <Setter Property="MinWidth" Value="155"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid>
+                            <Track x:Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value}" Orientation="{TemplateBinding Orientation}" IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge" IsTabStop="False" Background="#83C5B4">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="4" Background="{TemplateBinding Background}" CornerRadius="2" VerticalAlignment="Center"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb x:Name="SliderThumb" Width="15" Height="15" Focusable="False">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Ellipse x:Name="ThumbVisual" Fill="#DCE6E8" Stroke="#83C5B4" StrokeThickness="2"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ThumbVisual" Property="Fill" Value="#FFFFFF"/>
+                                                        <Setter TargetName="ThumbVisual" Property="Stroke" Value="#A7E0D0"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsDragging" Value="True">
+                                                        <Setter TargetName="ThumbVisual" Property="Fill" Value="#83C5B4"/>
+                                                        <Setter TargetName="ThumbVisual" Property="Stroke" Value="#DCE6E8"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge" IsTabStop="False" Background="#394147">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="4" Background="{TemplateBinding Background}" CornerRadius="2" VerticalAlignment="Center"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.62"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#202428"/><Setter Property="Foreground" Value="#E9EEF2"/>
+            <Setter Property="BorderBrush" Value="#394147"/><Setter Property="CaretBrush" Value="#E9EEF2"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#202428"/><Setter Property="Foreground" Value="#E9EEF2"/>
+            <Setter Property="BorderBrush" Value="#394147"/><Setter Property="Padding" Value="6,4"/>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="#202428"/><Setter Property="Foreground" Value="#E9EEF2"/>
+            <Setter Property="Padding" Value="6,4"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="SectionTitle"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#A9C4BC"/><Setter Property="Margin" Value="0,0,0,9"/></Style>
+    </Window.Resources>
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#1B1F22" BorderBrush="#30373B" BorderThickness="0,0,0,1" Padding="16,9">
+            <DockPanel>
+                <TextBlock Text="Local Photo Editor" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Undo" Click="Undo_Click"/><Button Content="Redo" Click="Redo_Click" Margin="0,0,12,6"/>
+                    <TextBlock x:Name="StatusText" Text="Local desktop preview" Foreground="#8FCDBB" VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="240" MinWidth="210"/><ColumnDefinition Width="*"/><ColumnDefinition Width="380" MinWidth="340"/></Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="#191D20" BorderBrush="#30373B" BorderThickness="0,0,1,0" Padding="12">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="PHOTOS" Style="{StaticResource SectionTitle}"/>
+                    <Button DockPanel.Dock="Top" Content="Open photo" Click="OpenPhoto_Click" Background="#29423B" BorderBrush="#426C60"/>
+                    <TextBlock DockPanel.Dock="Top" Text="RECENT FILES" Style="{StaticResource SectionTitle}" Margin="0,18,0,7"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="RecentFilesPanel" Background="Transparent" Foreground="#E9EEF2">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Content="{Binding Name}" Click="RecentFileButton_Click" HorizontalContentAlignment="Left" Background="#22272B" BorderBrush="#394147" Padding="8,7" Margin="0,0,0,5"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <TextBlock DockPanel.Dock="Bottom" Text="Photos stay in their folders. The source file is never overwritten." TextWrapping="Wrap" Foreground="#9BA8AE" Margin="0,12,0,0"/>
+                </DockPanel>
+            </Border>
+            <Grid Grid.Column="1" Background="#111315">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top" Background="#191D20" BorderBrush="#30373B" BorderThickness="0,0,0,1" Padding="8,6">
+                        <WrapPanel>
+                            <Button Content="Open" Click="OpenPhoto_Click"/>
+                            <Button x:Name="SaveRecipeButton" Content="Save recipe" Click="SaveRecipe_Click"/>
+                            <Button x:Name="LoadRecipeButton" Content="Load recipe" Click="LoadRecipe_Click"/>
+                            <Button x:Name="ExportButton" Content="Export JPEG" Click="Export_Click"/>
+                            <Button x:Name="ResetEditsButton" Content="Reset edits" Click="ResetEdits_Click"/>
+                        </WrapPanel>
+                    </Border>
+                    <Border DockPanel.Dock="Top" Background="#171A1D" Padding="8,4">
+                        <WrapPanel VerticalAlignment="Center">
+                            <TextBlock Text="Rotate" VerticalAlignment="Center" Margin="4,0,2,6" Foreground="#C6D0D4"/>
+                            <Slider x:Name="RotationSlider" Tag="rotation" Width="140" Minimum="-15" Maximum="15" ValueChanged="RotationSlider_ValueChanged"/>
+                            <TextBox x:Name="RotationValue" Tag="rotation" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="4,0,8,6" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/>
+                            <Button x:Name="ResetAngleButton" Content="Reset angle" Click="ResetAngle_Click"/>
+                            <Button x:Name="RotateDragButton" Content="Drag to rotate" Click="RotateDragButton_Click"/>
+                            <Button x:Name="CropButton" Content="Crop: off" Click="CropTool_Click"/>
+                            <Button x:Name="ResetCropButton" Content="Reset crop" Click="ResetCrop_Click"/>
+                        </WrapPanel>
+                    </Border>
+                    <Grid x:Name="ImageStage" Margin="12">
+                        <Image x:Name="PhotoImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"/>
+                        <Image x:Name="PersonOverlay" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False"/>
+                        <Image x:Name="SkySelectionOverlay" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False"/>
+                        <Image x:Name="MaskOverlay" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False"/>
+                        <Canvas x:Name="RotationGridOverlay" Visibility="Collapsed" IsHitTestVisible="False"/>
+                        <Canvas x:Name="InteractionCanvas" Background="Transparent" MouseLeftButtonDown="InteractionCanvas_MouseLeftButtonDown" MouseMove="InteractionCanvas_MouseMove" MouseLeftButtonUp="InteractionCanvas_MouseLeftButtonUp" MouseEnter="InteractionCanvas_MouseEnter" MouseLeave="InteractionCanvas_MouseLeave" MouseWheel="InteractionCanvas_MouseWheel"/>
+                        <TextBlock x:Name="EmptyMessage" Text="Open a photo to begin" Foreground="#AEBAC0" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                    </Grid>
+                </DockPanel>
+            </Grid>
+            <Border Grid.Column="2" Background="#191D20" BorderBrush="#30373B" BorderThickness="1,0,0,0" Padding="8">
+                <TabControl Background="#191D20" Foreground="#E9EEF2" BorderBrush="#30373B" BorderThickness="0">
+                    <TabControl.Resources>
+                        <Style TargetType="TabItem">
+                            <Setter Property="Background" Value="#202428"/>
+                            <Setter Property="Foreground" Value="#AAB5BA"/>
+                            <Setter Property="BorderBrush" Value="#30373B"/>
+                            <Setter Property="Padding" Value="12,7"/>
+                            <Setter Property="Margin" Value="0,0,3,0"/>
+                            <Setter Property="MinWidth" Value="72"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="TabItem">
+                                        <Border x:Name="TabChrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,0,0,2" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter ContentSource="Header" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="True" TextElement.Foreground="{TemplateBinding Foreground}"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="TabChrome" Property="Background" Value="#292F33"/>
+                                                <Setter Property="Foreground" Value="#E9EEF2"/>
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="TabChrome" Property="Background" Value="#202428"/>
+                                                <Setter TargetName="TabChrome" Property="BorderBrush" Value="#83C5B4"/>
+                                                <Setter Property="Foreground" Value="#E9EEF2"/>
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter Property="Foreground" Value="#748086"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#202428"/>
+                                    <Setter Property="Foreground" Value="#E9EEF2"/>
+                                    <Setter Property="BorderBrush" Value="#83C5B4"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                        <Style TargetType="Expander">
+                            <Setter Property="Foreground" Value="#A9C4BC"/>
+                            <Setter Property="Background" Value="#191D20"/>
+                            <Setter Property="BorderBrush" Value="#30373B"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            <Setter Property="Padding" Value="0,8"/>
+                            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        </Style>
+                    </TabControl.Resources>
+                    <TabItem Header="Edit" Loaded="EditorTab_Loaded">
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="8,12">
+                            <StackPanel>
+                                <Expander Header="Light" IsExpanded="True">
+                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.ColumnSpan="3">
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Exposure"/><Slider Grid.Column="1" Tag="exposure" Minimum="-3" Maximum="3" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="exposure" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Contrast"/><Slider Grid.Column="1" Tag="contrast" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="contrast" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Highlights"/><Slider Grid.Column="1" Tag="highlights" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="highlights" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Shadows"/><Slider Grid.Column="1" Tag="shadows" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="shadows" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Whites"/><Slider Grid.Column="1" Tag="whites" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="whites" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Blacks"/><Slider Grid.Column="1" Tag="blacks" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="blacks" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        </StackPanel>
+                                    </Grid>
+                                </Expander>
+                                <Expander Header="Color" IsExpanded="False">
+                                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>
+                                        <StackPanel Grid.ColumnSpan="3">
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Temperature"/><Slider Grid.Column="1" Tag="temperature" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="temperature" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Tint"/><Slider Grid.Column="1" Tag="tint" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="tint" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Vibrance"/><Slider Grid.Column="1" Tag="vibrance" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="vibrance" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Saturation"/><Slider Grid.Column="1" Tag="saturation" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="saturation" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        </StackPanel>
+                                    </Grid>
+                                </Expander>
+                                <Expander Header="Color mixer" IsExpanded="False">
+                                    <StackPanel>
+                                        <ComboBox x:Name="ColorMixerChannel" SelectedIndex="0" SelectionChanged="ColorMixerChannel_SelectionChanged" Margin="0,0,0,6">
+                                            <ComboBoxItem Content="Red" Tag="red"/>
+                                            <ComboBoxItem Content="Orange" Tag="orange"/>
+                                            <ComboBoxItem Content="Yellow" Tag="yellow"/>
+                                            <ComboBoxItem Content="Green" Tag="green"/>
+                                            <ComboBoxItem Content="Aqua" Tag="aqua"/>
+                                            <ComboBoxItem Content="Blue" Tag="blue"/>
+                                            <ComboBoxItem Content="Purple" Tag="purple"/>
+                                            <ComboBoxItem Content="Magenta" Tag="magenta"/>
+                                        </ComboBox>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Hue"/><Slider x:Name="ColorMixerHueSlider" Grid.Column="1" Tag="mixer:red:hue" Minimum="-100" Maximum="100" ValueChanged="ColorMixerSlider_ValueChanged"/><TextBox x:Name="ColorMixerHueValue" Grid.Column="2" Tag="mixer:red:hue" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Saturation"/><Slider x:Name="ColorMixerSaturationSlider" Grid.Column="1" Tag="mixer:red:saturation" Minimum="-100" Maximum="100" ValueChanged="ColorMixerSlider_ValueChanged"/><TextBox x:Name="ColorMixerSaturationValue" Grid.Column="2" Tag="mixer:red:saturation" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Luminance"/><Slider x:Name="ColorMixerLuminanceSlider" Grid.Column="1" Tag="mixer:red:luminance" Minimum="-100" Maximum="100" ValueChanged="ColorMixerSlider_ValueChanged"/><TextBox x:Name="ColorMixerLuminanceValue" Grid.Column="2" Tag="mixer:red:luminance" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                    </StackPanel>
+                                </Expander>
+                                <Expander Header="Color calibration" IsExpanded="False">
+                                    <StackPanel>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Shadows"/><Slider Grid.Column="1" Tag="calibration:shadows" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="calibration:shadows" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <TextBlock Text="Red primary" Style="{StaticResource SectionTitle}" Margin="0,8,0,4"/>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Hue"/><Slider Grid.Column="1" Tag="calibration:red:hue" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="calibration:red:hue" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Saturation"/><Slider Grid.Column="1" Tag="calibration:red:saturation" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="calibration:red:saturation" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <TextBlock Text="Green primary" Style="{StaticResource SectionTitle}" Margin="0,8,0,4"/>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Hue"/><Slider Grid.Column="1" Tag="calibration:green:hue" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="calibration:green:hue" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Saturation"/><Slider Grid.Column="1" Tag="calibration:green:saturation" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="calibration:green:saturation" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <TextBlock Text="Blue primary" Style="{StaticResource SectionTitle}" Margin="0,8,0,4"/>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Hue"/><Slider Grid.Column="1" Tag="calibration:blue:hue" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="calibration:blue:hue" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Saturation"/><Slider Grid.Column="1" Tag="calibration:blue:saturation" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="calibration:blue:saturation" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                    </StackPanel>
+                                </Expander>
+                                <Expander Header="Effects" IsExpanded="False">
+                                    <StackPanel>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Texture"/><Slider Grid.Column="1" Tag="texture" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="texture" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Clarity"/><Slider Grid.Column="1" Tag="clarity" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="clarity" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Dehaze"/><Slider Grid.Column="1" Tag="dehaze" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="dehaze" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Vignette"/><Slider Grid.Column="1" Tag="vignette" Minimum="-100" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="vignette" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Grain"/><Slider Grid.Column="1" Tag="grain" Minimum="0" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="grain" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Glow"/><Slider Grid.Column="1" Tag="glow" Minimum="0" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="glow" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                    </StackPanel>
+                                </Expander>
+                                <Expander Header="Detail" IsExpanded="False">
+                                    <StackPanel>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Sharpening"/><Slider Grid.Column="1" Tag="sharpening" Minimum="0" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="sharpening" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Luminance NR"/><Slider Grid.Column="1" Tag="noise:luminance" Minimum="0" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="noise:luminance" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Color NR"/><Slider Grid.Column="1" Tag="noise:color" Minimum="0" Maximum="100" ValueChanged="GlobalSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="noise:color" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                    </StackPanel>
+                                </Expander>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                    <TabItem Header="Masks" Loaded="EditorTab_Loaded">
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="8,12">
+                            <StackPanel>
+                                <Expander Header="Brush mask" IsExpanded="True">
+                                    <StackPanel>
+                                        <WrapPanel><Button x:Name="NewMaskButton" Content="New mask" Click="NewMask_Click"/><Button x:Name="DeleteMaskButton" Content="Delete mask" Click="DeleteMask_Click"/></WrapPanel>
+                                        <ComboBox x:Name="MaskSelect" SelectionChanged="MaskSelect_SelectionChanged" Margin="0,0,0,7"/>
+                                        <TextBox x:Name="MaskName" LostFocus="MaskName_LostFocus" Margin="0,0,0,7" Padding="7"/>
+                                        <WrapPanel><Button x:Name="BrushButton" Content="Brush mask: off" Click="BrushButton_Click"/><Button x:Name="ClearMaskButton" Content="Clear mask" Click="ClearMask_Click"/></WrapPanel>
+                                        <TextBlock Text="Paint with left mouse. The red overlay previews the selected mask." TextWrapping="Wrap" Foreground="#AAB5BA" Margin="0,0,0,8"/>
+                                        <DockPanel><TextBlock Text="Brush size" VerticalAlignment="Center"/><TextBox x:Name="BrushSizeValue" Tag="brushSize" Text="45" Width="52" TextAlignment="Right" Padding="2,1" Margin="4,0" DockPanel.Dock="Right" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/><Slider x:Name="BrushSizeSlider" Tag="brushSize" Minimum="4" Maximum="180" Value="45" Margin="8,0" ValueChanged="BrushSizeSlider_ValueChanged"/></DockPanel>
+                                    </StackPanel>
+                                </Expander>
+                                <Expander Header="Mask adjustments" IsExpanded="False">
+                                    <StackPanel>
+                                        <TextBlock Text="These controls change only the painted area." TextWrapping="Wrap" Foreground="#AAB5BA" Margin="0,0,0,5"/>
+                                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><StackPanel Grid.ColumnSpan="3">
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Exposure"/><Slider Grid.Column="1" Tag="mask:exposure" Minimum="-3" Maximum="3" ValueChanged="MaskSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="mask:exposure" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Contrast"/><Slider Grid.Column="1" Tag="mask:contrast" Minimum="-100" Maximum="100" ValueChanged="MaskSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="mask:contrast" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Highlights"/><Slider Grid.Column="1" Tag="mask:highlights" Minimum="-100" Maximum="100" ValueChanged="MaskSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="mask:highlights" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Shadows"/><Slider Grid.Column="1" Tag="mask:shadows" Minimum="-100" Maximum="100" ValueChanged="MaskSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="mask:shadows" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Whites"/><Slider Grid.Column="1" Tag="mask:whites" Minimum="-100" Maximum="100" ValueChanged="MaskSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="mask:whites" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Blacks"/><Slider Grid.Column="1" Tag="mask:blacks" Minimum="-100" Maximum="100" ValueChanged="MaskSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="mask:blacks" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Temperature"/><Slider Grid.Column="1" Tag="mask:temperature" Minimum="-100" Maximum="100" ValueChanged="MaskSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="mask:temperature" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Tint"/><Slider Grid.Column="1" Tag="mask:tint" Minimum="-100" Maximum="100" ValueChanged="MaskSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="mask:tint" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions><TextBlock Text="Saturation"/><Slider Grid.Column="1" Tag="mask:saturation" Minimum="-100" Maximum="100" ValueChanged="MaskSlider_ValueChanged"/><TextBox Grid.Column="2" Tag="mask:saturation" Text="0" Width="52" TextAlignment="Right" Padding="2,1" Margin="2" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/></Grid>
+                                        </StackPanel></Grid>
+                                    </StackPanel>
+                                </Expander>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                    <TabItem Header="Remove" Loaded="EditorTab_Loaded">
+                        <ScrollViewer x:Name="RemoveSectionsScrollViewer" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden" Padding="8,12">
+                            <Grid Width="{Binding ActualWidth, ElementName=RemoveSectionsScrollViewer}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Expander Grid.Row="0" Header="People removal" IsExpanded="True">
+                                    <StackPanel>
+                                        <Button x:Name="FindPeopleButton" Content="Find people" Click="FindPeople_Click"/>
+                                        <Button x:Name="AutoSubjectMaskButton" Content="Auto subject mask" Click="AutoSubjectMask_Click" Margin="0,0,0,8"/>
+                                        <Button x:Name="RemovePeopleButton" Content="Remove selected people" Click="RemovePeople_Click" Margin="0,0,0,8"/>
+                                        <WrapPanel><Button x:Name="SelectAllPeopleButton" Content="Select all" Click="SelectAllPeople_Click"/><Button x:Name="SelectNonePeopleButton" Content="Select none" Click="SelectNonePeople_Click"/></WrapPanel>
+                                        <TextBlock x:Name="PeopleStatus" Text="Find people to create editable person masks. Removal runs locally." TextWrapping="Wrap" Foreground="#AAB5BA" Margin="0,0,0,6"/>
+                                        <ListBox x:Name="PeopleCandidatesList" MaxHeight="160" Background="Transparent" BorderThickness="0"/>
+                                    </StackPanel>
+                                </Expander>
+                                <Expander Grid.Row="1" Header="Dust removal" IsExpanded="False">
+                                    <StackPanel>
+                                        <Button x:Name="ScanDustButton" Content="Find likely dust spots" Click="ScanDust_Click"/>
+                                        <Button x:Name="HealDustButton" Content="Heal selected" Click="HealDust_Click" Margin="0,0,0,8"/>
+                                        <WrapPanel>
+                                            <Button x:Name="SkyPaintButton" Content="Paint sky: off" Click="SkyPaintButton_Click"/>
+                                            <Button x:Name="SkyEraseButton" Content="Erase sky: off" Click="SkyEraseButton_Click"/>
+                                            <Button x:Name="ClearSkySelectionButton" Content="Clear sky selection" Click="ClearSkySelection_Click"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="Paint the sky area to keep scan suggestions off foreground objects. If no area is painted, the top-height setting is used." TextWrapping="Wrap" Foreground="#AAB5BA" Margin="0,0,0,6"/>
+                                        <DockPanel><TextBlock Text="Sky brush size" VerticalAlignment="Center"/><TextBox x:Name="DustSkyBrushSizeValue" Tag="dustSkyBrushSize" Text="44" Width="52" TextAlignment="Right" Padding="2,1" Margin="4,0" DockPanel.Dock="Right" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/><Slider x:Name="DustSkyBrushSizeSlider" Tag="dustSkyBrushSize" Minimum="8" Maximum="160" Value="44" Margin="8,0" ValueChanged="DustSkyBrushSizeSlider_ValueChanged"/></DockPanel>
+                                        <Button x:Name="ManualDustButton" Content="Manual heal: off" Click="ManualDustButton_Click"/>
+                                        <DockPanel><TextBlock Text="Manual spot size" VerticalAlignment="Center"/><TextBox x:Name="ManualDustSizeValue" Tag="manualDustSize" Text="10" Width="52" TextAlignment="Right" Padding="2,1" Margin="4,0" DockPanel.Dock="Right" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/><Slider x:Name="ManualDustSizeSlider" Tag="manualDustSize" Minimum="3" Maximum="40" Value="10" Margin="8,0" ValueChanged="ManualDustSizeSlider_ValueChanged"/></DockPanel>
+                                        <DockPanel><TextBlock Text="Strength" VerticalAlignment="Center"/><TextBox x:Name="DustStrengthValue" Tag="dustStrength" Text="5" Width="52" TextAlignment="Right" Padding="2,1" Margin="4,0" DockPanel.Dock="Right" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/><Slider x:Name="DustStrengthSlider" Tag="dustStrength" Minimum="1" Maximum="10" Value="5" Margin="8,0" ValueChanged="DustStrengthSlider_ValueChanged"/></DockPanel>
+                                        <DockPanel><TextBlock Text="Sky scan height" VerticalAlignment="Center"/><TextBox x:Name="DustSkyAreaValue" Tag="dustSkyArea" Text="60" Width="52" TextAlignment="Right" Padding="2,1" Margin="4,0" DockPanel.Dock="Right" LostFocus="SliderValueTextBox_LostFocus" KeyDown="SliderValueTextBox_KeyDown"/><Slider x:Name="DustSkyAreaSlider" Tag="dustSkyArea" Minimum="20" Maximum="100" Value="60" Margin="8,0" ValueChanged="DustSkyAreaSlider_ValueChanged"/></DockPanel>
+                                        <TextBlock Text="Scan from the top down to this height. The sky area uses higher sensitivity; reduce the height to skip more landscape." TextWrapping="Wrap" Foreground="#AAB5BA" Margin="0,0,0,6"/>
+                                        <WrapPanel><Button x:Name="SelectAllDustButton" Content="Select all" Click="SelectAllDust_Click"/><Button x:Name="SelectNoneDustButton" Content="Select none" Click="SelectNoneDust_Click"/><Button x:Name="ClearDustButton" Content="Clear scan" Click="ClearDust_Click"/></WrapPanel>
+                                        <TextBlock x:Name="DustStatus" Text="Review suggested spots before healing. A scan does not change your image." TextWrapping="Wrap" Foreground="#AAB5BA" Margin="0,0,0,6"/>
+                                        <ListBox x:Name="DustCandidatesList" MaxHeight="190" SelectionMode="Extended" Background="Transparent" BorderThickness="0"/>
+                                    </StackPanel>
+                                </Expander>
+                            </Grid>
+                        </ScrollViewer>
+                    </TabItem>
+                </TabControl>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>
